@@ -1,0 +1,43 @@
+#include<stdio.h>
+#include<stdlib.h>
+#include<string.h>
+#include<math.h>
+
+const double PI = 3.14159265358979323846;
+
+
+
+
+void generer_table_trigo_csv(const char *nomdefichier)
+{
+  FILE *f = fopen(nomdefichier, "w");
+  if (f == NULL) {
+        printf("Erreur lors de l'ouverture du fichier.\n");
+        exit(1);
+    }
+  fprintf(f, "Angle(deg),Sinus,Cosinus,Tangente\n");
+  printf("Angle(deg)\tSinus\tCosinus\tTangente\n");
+    printf("------------------------------------------------------\n");
+
+for (int i = 0; i <= 360; i++)
+    {
+      double x = i *PI/180;
+      fprintf(f,"%d\t\t,%.5f\t\t,%.5f\t\t,%.5f\n",i,sin(x),cos(x),tan(x));
+      printf("%d\t\t%.5f\t%.5f\t%.5f\n",i,sin(x),cos(x),tan(x));
+    }
+    
+fclose(f);
+
+}
+
+
+
+int main()
+{  
+   
+    generer_table_trigo_csv("Trigo.csv");
+
+
+    return 0; 
+}
+
